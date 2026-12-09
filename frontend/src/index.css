@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-brand: "Syne Variable", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --color-canvas: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #1d1d1f;
+  --color-ink-secondary: #6e6e73;
+  --color-ink-tertiary: #86868b;
+  --color-accent: #0071e3;
+  --color-cinema: #09090b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    font-family: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-wordmark {
+  font-family: var(--font-brand);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.brand-wordmark-pulse {
+  font-weight: 800;
+  color: #1d1d1f;
+}
+
+.brand-wordmark-intraday {
+  display: inline-block;
+  font-weight: 500;
+  color: #0071e3;
+  letter-spacing: -0.025em;
+  transform: skewX(-9deg);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+}
+
+.group:hover .brand-wordmark-intraday {
+  transform: skewX(-11deg) translateX(1px);
+  color: #005bb8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.shader-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.glass-btn {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  will-change: transform;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.glass-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.14) 36%,
+    rgba(255, 255, 255, 0.02) 64%,
+    rgba(147, 197, 253, 0.16) 100%
+  );
+  opacity: 0.78;
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(147, 197, 253, 0.52) 0%,
+    rgba(0, 113, 227, 0.22) 38%,
+    transparent 68%
+  );
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+.glass-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.glass-btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.glass-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.97);
+}
+
+.glass-btn:active:not(:disabled)::after {
+  opacity: 0.92;
+  transform: scale(1.15);
+}
+
+.glass-pill-track {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.05),
+    0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.glass-pill-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(0, 113, 227, 0.14),
+    0 6px 18px rgba(0, 113, 227, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
